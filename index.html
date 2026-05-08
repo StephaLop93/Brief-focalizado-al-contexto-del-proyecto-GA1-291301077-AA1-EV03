@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIEF CREATIVO — Rappi Colombia | SENA Diseño Gráfico</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --naranja: #FF441F;
+    --naranja-claro: #FF7A54;
+    --amarillo: #FFD23F;
+    --negro: #0A0A0A;
+    --gris-oscuro: #1A1A1A;
+    --gris-medio: #2E2E2E;
+    --gris-claro: #F5F3EE;
+    --blanco: #FAFAF8;
+    --texto-gris: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--negro);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 6vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(255,68,31,0.18) 0%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--naranja);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--texto-gris);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    color: var(--blanco);
+    margin-bottom: 0.2em;
+  }
+
+  .hero h1 .accent {
+    color: var(--naranja);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--texto-gris);
+    max-width: 550px;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    border-left: 2px solid var(--naranja);
+    padding-left: 1rem;
+  }
+
+  .meta-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--texto-gris);
+    margin-bottom: 0.3rem;
+  }
+
+  .meta-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--blanco);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 6vw;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--texto-gris);
+    letter-spacing: 0.15em;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .scroll-hint::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--naranja);
+    display: block;
+    animation: slideRight 2s ease-in-out infinite;
+  }
+
+  @keyframes slideRight {
+    0%, 100% { width: 20px; opacity: 0.5; }
+    50% { width: 60px; opacity: 1; }
+  }
+
+  /* ─── SECCIONES ─── */
+  section {
+    padding: 5rem 6vw;
+    border-top: 1px solid #1E1E1E;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--naranja);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 2.5rem;
+    color: var(--blanco);
+  }
+
+  /* ─── CONTEXTO EMPRESA ─── */
+  .empresa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) { .empresa-grid { grid-template-columns: 1fr; } }
+
+  .empresa-card {
+    background: var(--gris-oscuro);
+    border: 1px solid #2A2A2A;
+    border-radius: 4px;
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+
+  .empresa-card:hover { border-color: var(--naranja); }
+
+  .empresa-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: var(--naranja);
+    margin-bottom: 0.8rem;
+  }
+
+  .empresa-card p {
+    color: #BBBBB0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* ─── BRIEF INTERACTIVO ─── */
+  .brief-container {
+    max-width: 900px;
+  }
+
+  .brief-block {
+    border-left: 3px solid #2A2A2A;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--gris-oscuro);
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brief-block::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--naranja);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s ease;
+  }
+
+  .brief-block:hover::after,
+  .brief-block.active::after { transform: scaleY(1); }
+
+  .brief-block:hover,
+  .brief-block.active { background: #1E1E1E; }
+
+  .brief-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brief-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--naranja-claro);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .brief-block h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--blanco);
+  }
+
+  .brief-arrow {
+    font-size: 1.2rem;
+    color: var(--texto-gris);
+    transition: transform 0.3s;
+  }
+
+  .brief-block.active .brief-arrow { transform: rotate(180deg); }
+
+  .brief-content {
+    display: none;
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #2A2A2A;
+    color: #BBBBB0;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .brief-block.active .brief-content { display: block; }
+
+  .brief-content ul {
+    padding-left: 1.2rem;
+    margin-top: 0.5rem;
+  }
+
+  .brief-content li { margin-bottom: 0.5rem; }
+
+  .brief-content .highlight {
+    display: inline-block;
+    background: rgba(255,68,31,0.12);
+    border: 1px solid rgba(255,68,31,0.3);
+    color: var(--naranja-claro);
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ─── CHECKLIST DE ENTREGA ─── */
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .check-item {
+    background: var(--gris-oscuro);
+    border: 1px solid #2A2A2A;
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .check-item:hover { border-color: #444; }
+
+  .check-item.checked {
+    border-color: var(--naranja);
+    background: rgba(255,68,31,0.06);
+  }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #444;
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--naranja);
+    border-color: var(--naranja);
+  }
+
+  .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: none;
+  }
+
+  .check-item.checked .check-box::after { display: block; }
+
+  .check-text {
+    flex: 1;
+  }
+
+  .check-text strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--blanco);
+    margin-bottom: 0.2rem;
+  }
+
+  .check-text span {
+    font-size: 0.8rem;
+    color: var(--texto-gris);
+  }
+
+  /* ─── PROGRESO ─── */
+  .progress-bar-wrapper {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--gris-oscuro);
+    border: 1px solid #2A2A2A;
+    border-radius: 50px;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 100;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--texto-gris);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+
+  .progress-count {
+    color: var(--naranja);
+    font-weight: 700;
+  }
+
+  .mini-bar {
+    width: 100px;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .mini-bar-fill {
+    height: 100%;
+    background: var(--naranja);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ─── CRITERIOS EVALUACION ─── */
+  .criterios-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .criterios-table th {
+    background: var(--naranja);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.2rem;
+    text-align: left;
+  }
+
+  .criterios-table td {
+    border-bottom: 1px solid #2A2A2A;
+    padding: 1rem 1.2rem;
+    color: #BBBBB0;
+    vertical-align: top;
+  }
+
+  .criterios-table tr:hover td { background: #1A1A1A; }
+
+  .pts {
+    font-family: 'Space Mono', monospace;
+    color: var(--naranja);
+    font-weight: 700;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid #1E1E1E;
+    padding: 3rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--texto-gris);
+    letter-spacing: 0.1em;
+  }
+
+  footer span { color: var(--naranja); }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin-top: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+  }
+
+  .timeline-step {
+    flex: 1;
+    min-width: 180px;
+    padding: 1.5rem 1.2rem;
+    position: relative;
+    background: var(--gris-oscuro);
+    border: 1px solid #2A2A2A;
+    border-right: none;
+  }
+
+  .timeline-step:last-child { border-right: 1px solid #2A2A2A; }
+
+  .timeline-step:hover { background: #1E1E1E; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: #2A2A2A;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--naranja);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .step-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--blanco);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.8rem;
+    color: var(--texto-gris);
+    line-height: 1.5;
+  }
+
+  /* tip box */
+  .tip-box {
+    background: rgba(255, 210, 63, 0.08);
+    border: 1px solid rgba(255, 210, 63, 0.25);
+    border-left: 3px solid var(--amarillo);
+    border-radius: 0 4px 4px 0;
+    padding: 1.2rem 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #D4C28A;
+    line-height: 1.6;
+  }
+
+  .tip-box strong {
+    color: var(--amarillo);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .rappi-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.05em;
+    color: var(--naranja);
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS WIDGET -->
+<div class="progress-bar-wrapper">
+  <span>ITEMS COMPLETADOS</span>
+  <div class="mini-bar"><div class="mini-bar-fill" id="miniBarFill"></div></div>
+  <span class="progress-count" id="progressCount">0/0</span>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<div class="hero">
+  <div class="badge">SENA · Desarrollo de Medios Gráficos Visuales · GA1</div>
+  <p class="hero-tag">Evidencia EV03 · Competencia 291301077 · Individual</p>
+  <h1>BRIEF<span class="accent">CREATIVO</span></h1>
+  <p class="hero-sub">
+    Eres el/la diseñador(a) gráfico(a) junior de una agencia de diseño. <strong>Rappi Colombia</strong> te contacta para renovar su identidad de comunicación gráfica en redes sociales para 2026. Tu misión: construir un brief profesional completo.
+  </p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <p class="meta-label">Modalidad</p>
+      <p class="meta-value">Individual</p>
+    </div>
+    <div class="meta-item">
+      <p class="meta-label">Empresa cliente</p>
+      <p class="meta-value">Rappi Colombia</p>
+    </div>
+    <div class="meta-item">
+      <p class="meta-label">Entrega</p>
+      <p class="meta-value">24 de mayo, 2026</p>
+    </div>
+    <div class="meta-item">
+      <p class="meta-label">Formato</p>
+      <p class="meta-value">Libre / Digital</p>
+    </div>
+  </div>
+  <p class="scroll-hint">DESPLÁZATE PARA COMENZAR</p>
+</div>
+
+<!-- ══════════════ CONTEXTO ══════════════ -->
+<section id="s1">
+  <p class="section-num">01 / Contexto del reto</p>
+  <h2 class="section-title">LA SITUACIÓN</h2>
+  <div class="empresa-grid">
+    <div class="empresa-card">
+      <h3>¿Quién es Rappi?</h3>
+      <p>Rappi es una startup colombiana fundada en agosto de 2015 en Bogotá por <strong>Simón Borrero, Sebastián Mejía y Felipe Villamarín</strong>. Nació como prueba piloto para entregar productos en menos de 60 minutos, ante las barreras logísticas de la región. Hoy opera en 9 países de América Latina y es el primer <em>unicornio</em> tecnológico de Colombia, con más de 30 millones de usuarios activos al mes y una valoración superior a USD $3.500 millones.</p>
+    </div>
+    <div class="empresa-card">
+      <h3>El Reto</h3>
+      <p>Rappi quiere renovar su comunicación gráfica para Instagram y TikTok de cara al segundo semestre de 2026. La competencia —especialmente iFood, Mensajeros Urbanos y PedidosYa— está ganando terreno. Necesitan piezas más frescas, con identidad visual coherente y que resuenen con el público joven colombiano de 18 a 35 años.</p>
+    </div>
+    <div class="empresa-card">
+      <h3>Tu Rol</h3>
+      <p>Eres el/la diseñador(a) gráfico(a) junior asignado(a) a esta cuenta. El director creativo de la agencia te pide que construyas el brief completo antes de iniciar cualquier pieza. Sin brief sólido, no hay diseño efectivo.</p>
+    </div>
+    <div class="empresa-card">
+      <h3>¿Por qué el brief?</h3>
+      <p>El brief es el documento estratégico que orienta TODA la producción gráfica. Define quién habla, a quién le habla, qué quiere decir y cómo lo dice visualmente. Es el mapa antes del viaje, el guion antes del rodaje.</p>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Tip de la instructora</strong>
+    Antes de escribir tu brief, investiga Rappi en serio: visita su Instagram (@rappi_co), analiza sus publicaciones más recientes, revisa reseñas de usuarios en Google Play. El brief nace de la investigación, no de la imaginación.
+  </div>
+</section>
+
+<!-- ══════════════ FICHA RAPPI ══════════════ -->
+<section id="s_rappi">
+  <p class="section-num">01.5 / Información de la marca</p>
+  <h2 class="section-title">CONOCE A RAPPI</h2>
+
+  <!-- HISTORIA -->
+  <div style="margin-bottom:3rem;">
+    <p style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--naranja);text-transform:uppercase;margin-bottom:1rem;">📖 Historia de la marca</p>
+    <div class="empresa-grid">
+      <div class="empresa-card">
+        <h3>2013 — El origen</h3>
+        <p>Borrero y Mejía fundan <strong>Grability</strong>, startup de e-commerce que trabaja con Walmart y El Corte Inglés. Detectan que la logística de última milla en LatAm es el verdadero problema sin resolver.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>2015 — Nace Rappi</h3>
+        <p>En agosto de 2015 lanzan Rappi en Bogotá con solo 10 empleados. La promesa: cualquier cosa, en cualquier lugar, en menos de 60 minutos. Los primeros repartidores eran amigos y conocidos de los fundadores.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>2016 — Y Combinator</h3>
+        <p>Rappi entra al famoso acelerador de Silicon Valley Y Combinator y genera un récord: 160 intereses de inversores en su Demo Day. Es la primera empresa latinoamericana en lograr ese hito.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>2018 — Unicornio</h3>
+        <p>Rappi se convierte en el <strong>primer unicornio colombiano</strong> al superar una valoración de USD $1.000 millones. Recauda $200 millones adicionales y acelera su expansión regional. Sequoia Capital se suma como inversionista.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>2019 — Reconocimiento global</h3>
+        <p>Bloomberg incluye a sus fundadores en los 50 más influyentes del mundo. Simon Borrero recibe el premio "Empresario del Año" del presidente de Colombia. Rappi lanza RappiPay en alianza con Visa y Davivienda.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>2022–2026 — SuperApp</h3>
+        <p>Rappi evoluciona hacia una SuperApp: comida, mercado, farmacia, RappiBank, RappiTravel, entretenimiento en vivo y más. En 2024 adquiere la empresa de IA Fountain9 y es incluida en la lista Time de empresas más influyentes. Prepara su salida a bolsa (IPO).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISIÓN VISIÓN VALORES -->
+  <div style="margin-bottom:3rem;">
+    <p style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--naranja);text-transform:uppercase;margin-bottom:1rem;">🎯 Misión, Visión y Valores</p>
+    <div class="empresa-grid">
+      <div class="empresa-card" style="border-color:var(--naranja);">
+        <h3>Misión</h3>
+        <p>Impulsar el desarrollo económico en América Latina acelerando la adopción del comercio electrónico. Creen que la tecnología y la innovación son el principal catalizador del progreso regional, generando empleo, nuevos negocios y crecimiento económico.</p>
+      </div>
+      <div class="empresa-card" style="border-color:var(--naranja);">
+        <h3>Visión</h3>
+        <p>Consolidarse como la <strong>primera SuperApp de América Latina</strong>: una plataforma en la que todas las personas encuentren cualquier producto o servicio en un solo lugar, sin necesidad de múltiples aplicaciones.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1rem;">
+      <div class="empresa-card">
+        <h3>⚡ Servir con magia</h3>
+        <p>Obsesión por satisfacer necesidades entregando experiencias únicas, personalizadas y sorprendentes.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>🚀 Ejecutar rápido</h3>
+        <p>Actuar con rapidez y eficiencia, enfocándose en lo que genera valor real sin perder tiempo.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>🏆 Ser dueños</h3>
+        <p>Sentirse dueños de su trabajo, asumir responsabilidad y buscar soluciones creativas e innovadoras.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>📚 Aprender siempre</h3>
+        <p>Constante aprendizaje con feedback, datos y mejores prácticas para mejorar procesos y productos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDENTIDAD VISUAL -->
+  <div style="margin-bottom:3rem;">
+    <p style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--naranja);text-transform:uppercase;margin-bottom:1rem;">🎨 Identidad visual y logo</p>
+    <div class="empresa-grid">
+      <div class="empresa-card">
+        <h3>El Logotipo</h3>
+        <p>El logo de Rappi está compuesto por la <strong>palabra "rappi" en minúsculas</strong>, en una tipografía sans-serif moderna con curvas suaves y redondeadas que transmiten cercanía y dinamismo. Debajo del wordmark aparece el elemento más icónico: un <strong>bigote estilizado y abstracto</strong> de forma ondulada, con extremos redondeados. Tanto el texto como el bigote usan el mismo color, creando unidad visual.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>El Bigote</h3>
+        <p>El bigote es el isotipo más reconocible de Rappi. Su forma orgánica y ondulada evoca <strong>rapidez, conexión humana y entrega</strong>. También puede interpretarse como una mano extendida lista para dar o recibir. Es amigable, informal y memorable — perfectamente alineado con la personalidad de marca.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>Colores principales</h3>
+        <p>La paleta oficial combina <strong>naranja/coral</strong> (#FF441F aprox.) como color principal — asociado con energía, creatividad, urgencia y juventud — con <strong>blanco</strong> para contraste y legibilidad. En algunas aplicaciones aparece verde como color complementario, que transmite frescura y confianza.</p>
+        <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+          <div style="background:#FF441F;width:50px;height:50px;border-radius:4px;"></div>
+          <div style="background:#FFFFFF;width:50px;height:50px;border-radius:4px;border:1px solid #333;"></div>
+          <div style="background:#1A1A1A;width:50px;height:50px;border-radius:4px;border:1px solid #333;"></div>
+        </div>
+        <p style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--texto-gris);margin-top:0.5rem;">#FF441F · #FFFFFF · #0A0A0A</p>
+      </div>
+      <div class="empresa-card">
+        <h3>Tipografía de marca</h3>
+        <p>Rappi usa fuentes <strong>sans-serif modernas</strong> con formas redondeadas y amigables. Las letras en minúsculas del logo crean un tono accesible y cercano — no corporativo ni intimidante. En comunicaciones digitales predominan fuentes de palo seco limpias que garantizan legibilidad en pantallas pequeñas.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>Mochila naranja</h3>
+        <p>Más allá del logo digital, la <strong>mochila naranja de los rappitenderos</strong> es uno de los activos visuales más potentes de la marca. Funciona como publicidad ambulante en toda ciudad donde opera Rappi, generando reconocimiento inmediato sin necesidad de anuncios pagados.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>Estilo visual general</h3>
+        <p>Las piezas gráficas de Rappi tienden al <strong>flat design vibrante</strong>, con ilustraciones coloridas, fotografía lifestyle y un tono visual juguetón y dinámico. Usan mucho el naranja como fondo o acento en sus publicaciones de redes sociales, junto con tipografías bold y llamativas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REDES SOCIALES -->
+  <div style="margin-bottom:3rem;">
+    <p style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--naranja);text-transform:uppercase;margin-bottom:1rem;">📱 Presencia en redes sociales</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;">
+
+      <div class="empresa-card">
+        <h3>📸 Instagram — @rappi_co</h3>
+        <p><strong>Uso principal:</strong> Construcción de marca, promociones y contenido aspiracional. Publican posts de feed con ofertas, carruseles educativos sobre sus servicios, stories con conteos regresivos de promos y reels de tendencia. Es su canal más visual y cuidado estéticamente.</p>
+      </div>
+
+      <div class="empresa-card">
+        <h3>🎵 TikTok — @rappi</h3>
+        <p><strong>Uso principal:</strong> Engagement con audiencias jóvenes. Contenido entretenido, memes, humor y tendencias virales. Aprovechan canciones populares (como la campaña con la canción de Shakira en 2023) y usan el formato de "becaria Gen Z haciendo el video". Altamente espontáneo.</p>
+      </div>
+
+      <div class="empresa-card">
+        <h3>📘 Facebook</h3>
+        <p><strong>Uso principal:</strong> Alcance a audiencias 25–45 años. Publicación de promociones, descuentos y alianzas con restaurantes. Más orientado a conversión directa que a entretenimiento. Comparten noticias de la marca y actualizaciones de servicio.</p>
+      </div>
+
+      <div class="empresa-card">
+        <h3>💼 LinkedIn</h3>
+        <p><strong>Uso principal:</strong> Posicionamiento corporativo y empleador. Comparten logros de la empresa, cultura organizacional, novedades tecnológicas (como la adquisición de Fountain9 IA), convocatorias laborales y reconocimientos internacionales.</p>
+      </div>
+
+      <div class="empresa-card">
+        <h3>🐦 X (Twitter)</h3>
+        <p><strong>Uso principal:</strong> Atención al cliente y conversación en tiempo real. Responden quejas y felicitaciones. También usan el canal para comunicar caídas del servicio, actualizaciones urgentes y unirse a conversaciones virales del momento.</p>
+      </div>
+
+      <div class="empresa-card">
+        <h3>📺 YouTube</h3>
+        <p><strong>Uso principal:</strong> Publicación de campañas publicitarias de larga duración, tutoriales de uso de la app, documentales sobre rappitenderos y contenido de marca. Aquí viven sus piezas más producidas, como los spots con Maluma.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div style="margin-bottom:3rem;">
+    <p style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--naranja);text-transform:uppercase;margin-bottom:1rem;">📲 La App de Rappi</p>
+    <div class="empresa-grid">
+      <div class="empresa-card">
+        <h3>Servicios dentro de la app</h3>
+        <p>Restaurantes y comida · Mercado y supermercado · Farmacia · Licores · Mascotas · Electrónicos · Flores · <strong>Rappi Turbo</strong> (entregas en menos de 10 min) · <strong>RappiPay</strong> (billetera digital) · <strong>RappiBank</strong> · <strong>RappiTravel</strong> · Entretenimiento en vivo · Juegos.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>Rappi Prime</h3>
+        <p>Suscripción mensual que ofrece domicilios gratis, descuentos exclusivos y beneficios en restaurantes aliados. Es la estrategia de fidelización principal de la marca y uno de sus productos más comunicados en redes.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>RappiAds</h3>
+        <p>Plataforma publicitaria interna que genera el 50% de los ingresos de la empresa. Al corte de 2023 ejecutó más de 1.600 campañas alcanzando 410 millones de visualizaciones solo dentro de la app, trabajando con más de 420 marcas en Colombia.</p>
+      </div>
+      <div class="empresa-card">
+        <h3>Rappitenderos</h3>
+        <p>Los repartidores son parte central de la identidad de marca. Su mochila naranja es publicidad ambulante. Rappi les ofrece la app como herramienta de trabajo independiente, generando ingresos flexibles. Son un activo visual y humano de la marca.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPAÑAS -->
+  <div style="margin-bottom:1rem;">
+    <p style="font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--naranja);text-transform:uppercase;margin-bottom:1rem;">🏆 Campañas más representativas</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;">
+
+      <div class="empresa-card" style="border-left:3px solid var(--naranja);">
+        <h3>🎤 "Rappiar" con Maluma (2022)</h3>
+        <p>La campaña más icónica de Rappi. Creada por Rock The Agency, convirtió "Rappiar" en un nuevo verbo de la cultura popular. El cantante colombiano Maluma protagoniza el spot invitando a las personas a "rappiar" en lugar de cocinar. Tuvo presencia en 8 países y fue un éxito viral en redes sociales.</p>
+      </div>
+
+      <div class="empresa-card" style="border-left:3px solid var(--naranja);">
+        <h3>⚡ Lanzamiento Rappi Turbo</h3>
+        <p>Campaña enfocada en posicionar el servicio de entregas ultrarrápidas en menos de 10 minutos. Fue una de las estrategias más innovadoras de la empresa e incluyó el lanzamiento exclusivo de una marca internacional de alimentos solo a través de Turbo — una jugada de retail media muy comentada en la industria.</p>
+      </div>
+
+      <div class="empresa-card" style="border-left:3px solid var(--naranja);">
+        <h3>🎵 Campaña con canción de Shakira (2023)</h3>
+        <p>Cuando la canción de Shakira y Bizarrap se volvió viral en enero de 2023, Rappi reaccionó de inmediato con anuncios creativos que usaban la canción como eje. Fue un ejemplo de marketing reactivo y cultural en tiempo real, muy aplaudido en redes sociales.</p>
+      </div>
+
+      <div class="empresa-card" style="border-left:3px solid var(--naranja);">
+        <h3>🎴 RappiCard Alebrije</h3>
+        <p>Lanzamiento de edición especial de la RappiCard con diseño de alebrije. La campaña fue comunicada con un video "hecho por la becaria Gen Z", un formato de contenido fresco y autorreferencial que conectó perfectamente con audiencias jóvenes en TikTok e Instagram.</p>
+      </div>
+
+      <div class="empresa-card" style="border-left:3px solid var(--naranja);">
+        <h3>🏈 Activaciones deportivas</h3>
+        <p>Rappi ha patrocinado eventos deportivos y aprovechado partidos de fútbol para activaciones de marketing en estadios y redes sociales, conectando su marca con el deporte más popular de Colombia y LatAm. Usan el fútbol para generar conversación y aumentar pedidos en horarios de partido.</p>
+      </div>
+
+      <div class="empresa-card" style="border-left:3px solid var(--naranja);">
+        <h3>🍩 Los inicios: donas gratis en Bogotá</h3>
+        <p>La primera acción de marketing de Rappi fue repartir donas gratis en Bogotá para conseguir sus primeros usuarios. Una campaña de guerrilla simple pero efectiva que generó el voz a voz inicial. Hoy es parte del mito fundacional de la marca y se cuenta como ejemplo en escuelas de negocios.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PARTES DEL BRIEF ══════════════ -->
+<section id="s2">
+  <p class="section-num">02 / Estructura del brief</p>
+  <h2 class="section-title">CONSTRUYE TU BRIEF</h2>
+  <p style="color: var(--texto-gris); margin-bottom: 2rem; max-width: 600px; font-size: 0.95rem;">Haz clic en cada bloque para ver las instrucciones detalladas de lo que debes incluir. Todos los bloques son obligatorios.</p>
+
+  <div class="brief-container">
+
+    <div class="brief-block" onclick="toggleBlock(this)">
+      <div class="brief-header">
+        <div>
+          <p class="brief-label">Bloque 1 — Identidad corporativa</p>
+          <h3>Reconocimiento de la empresa</h3>
+        </div>
+        <span class="brief-arrow">▼</span>
+      </div>
+      <div class="brief-content">
+        <p>Documenta la identidad de Rappi Colombia con base en investigación real:</p>
+        <ul>
+          <li><strong>Nombre oficial y sector:</strong> ¿A qué industria pertenece? ¿Cómo se llama legalmente?</li>
+          <li><strong>Historia resumida:</strong> ¿Cuándo y cómo nació? ¿Cuál fue su primer producto o servicio?</li>
+          <li><strong>Misión y visión actuales:</strong> Búscalas en su sitio web oficial. ¿Están alineadas con su comportamiento de marca?</li>
+          <li><strong>Valores de marca:</strong> Identifica al menos 4 valores y explica cómo se reflejan visualmente.</li>
+          <li><strong>Propuesta de valor:</strong> ¿Qué promete Rappi a sus usuarios que nadie más promete?</li>
+        </ul>
+        <div class="tip-box" style="margin-top: 1rem;">
+          <strong>🔍 Fuentes sugeridas</strong>
+          Sitio oficial rappi.com.co · Página de LinkedIn de Rappi · Artículos de Forbes Colombia · Infobae · Portafolio.co
+        </div>
+      </div>
+    </div>
+
+    <div class="brief-block" onclick="toggleBlock(this)">
+      <div class="brief-header">
+        <div>
+          <p class="brief-label">Bloque 2 — Análisis estratégico</p>
+          <h3>Matriz DOFA de Rappi</h3>
+        </div>
+        <span class="brief-arrow">▼</span>
+      </div>
+      <div class="brief-content">
+        <p>Realiza un análisis DOFA completo, enfocado en la comunicación gráfica y el marketing digital:</p>
+        <ul>
+          <li><strong>Debilidades:</strong> ¿Qué fallas tiene su comunicación visual actual? ¿Sus colores son consistentes? ¿Hay quejas de usuarios sobre su diseño de app?</li>
+          <li><strong>Oportunidades:</strong> ¿Qué tendencias de diseño en LatAm puede aprovechar? (p. ej. motion graphics, ilustración colombiana, colores vibrantes tropicales).</li>
+          <li><strong>Fortalezas:</strong> ¿Qué elementos visuales de Rappi son reconocibles y potentes?</li>
+          <li><strong>Amenazas:</strong> ¿Cómo comunican visualmente sus competidores? ¿Están ganando más engagement?</li>
+        </ul>
+        <p style="margin-top:1rem;">Presenta la DOFA en un formato visual atractivo dentro de tu brief —no en una tabla aburrida—. Experimenta con infografías, íconos o diagramas.</p>
+        <br>
+        <span class="highlight">Mínimo: 3 puntos por cuadrante</span>
+      </div>
+    </div>
+
+    <div class="brief-block" onclick="toggleBlock(this)">
+      <div class="brief-header">
+        <div>
+          <p class="brief-label">Bloque 3 — Público objetivo</p>
+          <h3>¿A quién le habla Rappi?</h3>
+        </div>
+        <span class="brief-arrow">▼</span>
+      </div>
+      <div class="brief-content">
+        <p>Define con precisión el perfil del público objetivo para esta campaña de redes sociales:</p>
+        <ul>
+          <li><strong>Datos demográficos:</strong> Edad (rango principal y secundario), género, ciudades, nivel socioeconómico, ocupación.</li>
+          <li><strong>Psicografía:</strong> Estilo de vida, valores, actitudes hacia la tecnología y la conveniencia.</li>
+          <li><strong>Comportamiento digital:</strong> ¿Qué apps usan? ¿Cuánto tiempo pasan en redes? ¿Qué tipo de contenido consumen?</li>
+          <li><strong>Pain points:</strong> ¿Qué problemas resuelve Rappi en su vida diaria?</li>
+          <li><strong>Buyer persona:</strong> Crea AL MENOS un personaje ficticio con nombre, foto ilustrada (puedes dibujarla), historia y relación con Rappi. Hazlo creíble y específico para Colombia.</li>
+        </ul>
+        <div class="tip-box" style="margin-top: 1rem;">
+          <strong>💡 Idea creativa</strong>
+          Ponle nombre colombiano a tu buyer persona: "Valentina, 24 años, estudiante de la U. de los Andes en Bogotá, pide comida por Rappi mientras estudia para parciales."
+        </div>
+      </div>
+    </div>
+
+    <div class="brief-block" onclick="toggleBlock(this)">
+      <div class="brief-header">
+        <div>
+          <p class="brief-label">Bloque 4 — Análisis competitivo</p>
+          <h3>Competencia y diferenciación</h3>
+        </div>
+        <span class="brief-arrow">▼</span>
+      </div>
+      <div class="brief-content">
+        <p>Analiza al menos <strong>3 competidores directos</strong> de Rappi en Colombia:</p>
+        <ul>
+          <li>iFood Colombia</li>
+          <li>PedidosYa</li>
+          <li>Mensajeros Urbanos</li>
+        </ul>
+        <p style="margin-top:0.8rem;">Por cada competidor, analiza:</p>
+        <ul>
+          <li>Paleta de colores predominante en redes.</li>
+          <li>Tipografías usadas en piezas gráficas.</li>
+          <li>Tono de voz visual (¿es divertido, serio, minimalista, colorido?).</li>
+          <li>Formatos que más usan (reels, stories, carruseles, memes).</li>
+          <li>Fortalezas y debilidades en su comunicación gráfica.</li>
+        </ul>
+        <p style="margin-top:0.8rem;">Concluye con: <em>¿Qué puede hacer Rappi diferente visualmente para destacarse?</em></p>
+        <br>
+        <span class="highlight">Incluye capturas de pantalla como evidencia visual del análisis</span>
+      </div>
+    </div>
+
+    <div class="brief-block" onclick="toggleBlock(this)">
+      <div class="brief-header">
+        <div>
+          <p class="brief-label">Bloque 5 — Estrategia de diseño</p>
+          <h3>Dirección creativa y gráfica</h3>
+        </div>
+        <span class="brief-arrow">▼</span>
+      </div>
+      <div class="brief-content">
+        <p>Este es el corazón del brief. Define cómo debería verse y sentirse la nueva campaña de Rappi:</p>
+        <ul>
+          <li><strong>Concepto creativo:</strong> En una sola frase potente, define la idea que unifica toda la campaña. (Ejemplo: "Rappi: el sabor de Bogotá al instante").</li>
+          <li><strong>Estilo visual:</strong> ¿Minimalista? ¿Lleno de ilustraciones colombianas? ¿Fotografía lifestyle? ¿Flat design? Justifica.</li>
+          <li><strong>Tono de voz:</strong> ¿Cómo debe "hablar" Rappi visualmente a los colombianos? (Cercano, irreverente, informativo, emotivo…)</li>
+          <li><strong>Referencias visuales (moodboard):</strong> Recopila 6–8 imágenes de referencia que expresen el mood que propones. Puede ser de otras marcas, fotografía, arte, naturaleza, etc.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="brief-block" onclick="toggleBlock(this)">
+      <div class="brief-header">
+        <div>
+          <p class="brief-label">Bloque 6 — Propuesta de piezas</p>
+          <h3>¿Qué piezas gráficas propones?</h3>
+        </div>
+        <span class="brief-arrow">▼</span>
+      </div>
+      <div class="brief-content">
+        <p>Define las piezas gráficas que recomendarías producir para la campaña digital. Para cada pieza especifica:</p>
+        <ul>
+          <li>Nombre y tipo de pieza (p. ej. Post de feed para Instagram, Story animada, Banner web).</li>
+          <li>Canal digital donde se publicaría.</li>
+          <li>Objetivo comunicativo de esa pieza.</li>
+          <li>Dimensiones estándar recomendadas.</li>
+          <li>Descripción visual breve (qué elementos gráficos incluiría).</li>
+        </ul>
+        <p style="margin-top:0.8rem;"><strong>Propón mínimo 5 tipos de piezas diferentes.</strong></p>
+
+      </div>
+    </div>
+
+    <div class="brief-block" onclick="toggleBlock(this)">
+      <div class="brief-header">
+        <div>
+          <p class="brief-label">Bloque 7 — Cotización</p>
+          <h3>Presupuesto de la campaña</h3>
+        </div>
+        <span class="brief-arrow">▼</span>
+      </div>
+      <div class="brief-content">
+        <p>Como diseñador(a) independiente, elabora una cotización profesional para Rappi que incluya:</p>
+        <ul>
+          <li><strong>Encabezado:</strong> Tu nombre como diseñador(a) freelance, número de contacto ficticio, fecha.</li>
+          <li><strong>Tabla de servicios:</strong> Lista cada pieza gráfica con su precio unitario y precio total.</li>
+          <li><strong>Honorarios de conceptualización:</strong> Investigación, brief y dirección creativa.</li>
+          <li><strong>Tiempo de entrega estimado</strong> por ítem.</li>
+          <li><strong>Condiciones:</strong> Número de revisiones incluidas, forma de pago, derechos de autor.</li>
+          <li><strong>Total general de la propuesta.</strong></li>
+        </ul>
+        <p style="margin-top:0.8rem;">Investiga tarifas reales del mercado colombiano de diseño gráfico freelance para hacer una cotización creíble. Puedes consultar grupos de Facebook como "Diseñadores Gráficos Colombia" o la ACDI (Asociación Colombiana de Diseñadores).</p>
+        <div class="tip-box" style="margin-top: 1rem;">
+          <strong>📌 Recuerda</strong>
+          Una cotización profesional dice mucho de ti como diseñador(a). Cuida el diseño del documento de cotización también. Usa el estilo visual que propones para Rappi.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ PROCESO ══════════════ -->
+<section id="s3">
+  <p class="section-num">03 / Hoja de ruta</p>
+  <h2 class="section-title">PASO A PASO</h2>
+
+  <div class="timeline">
+    <div class="timeline-step">
+      <div class="step-num">01</div>
+      <p class="step-label">Día 1–2</p>
+      <p class="step-title">Investigación</p>
+      <p class="step-desc">Investiga Rappi a fondo: redes, noticias, app, reseñas de usuarios y competencia.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">02</div>
+      <p class="step-label">Día 3</p>
+      <p class="step-title">DOFA y Público</p>
+      <p class="step-desc">Redacta el análisis DOFA y define tu buyer persona colombiano(a).</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">03</div>
+      <p class="step-label">Día 4</p>
+      <p class="step-title">Estrategia Visual</p>
+      <p class="step-desc">Define concepto, paleta, tipografías y recopila el moodboard de referencia.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">04</div>
+      <p class="step-label">Día 5</p>
+      <p class="step-title">Piezas y Cotización</p>
+      <p class="step-desc">Propón las piezas gráficas y elabora la cotización profesional.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">05</div>
+      <p class="step-label">Día 6</p>
+      <p class="step-title">Diseño del Brief</p>
+      <p class="step-desc">Arma el documento final del brief. Que sea visualmente impecable.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-num">06</div>
+      <p class="step-label">Día 7</p>
+      <p class="step-title">Revisión y Entrega</p>
+      <p class="step-desc">Revisa, corrige y sube tu evidencia al espacio indicado en el LMS.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CHECKLIST ══════════════ -->
+<section id="s4">
+  <p class="section-num">04 / Lista de verificación</p>
+  <h2 class="section-title">¿LO TIENES TODO?</h2>
+  <p style="color: var(--texto-gris); margin-bottom: 1.5rem; font-size: 0.95rem;">Marca cada ítem a medida que completes tu brief. Usa esta lista antes de entregar.</p>
+
+  <div class="checklist" id="checklist">
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Identificación de la empresa</strong>
+        <span>Nombre, sector, historia, misión, visión, valores</span>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Análisis DOFA completo</strong>
+        <span>Mínimo 3 puntos por cuadrante, presentación visual</span>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Buyer Persona</strong>
+        <span>Perfil detallado con nombre, historia e ilustración</span>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Análisis de competidores</strong>
+        <span>3 competidores con capturas y análisis visual</span>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Concepto creativo</strong>
+        <span>Frase central que une toda la campaña</span>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Moodboard de referencias</strong>
+        <span>6–8 imágenes que expresen el mood visual</span>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Propuesta de piezas gráficas</strong>
+        <span>Mínimo 5 piezas con descripción y dimensiones</span>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Cotización profesional</strong>
+        <span>Tabla de precios, tiempos y condiciones</span>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-text">
+        <strong>Diseño del documento</strong>
+        <span>El brief como pieza gráfica, no como Word plano</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <p>SENA · <span>Desarrollo de Medios Gráficos Visuales</span> · Código 522309</p>
+  <p>Evidencia GA1-291301077-AA1-EV03 · <span>Versión Actualizada 2026</span></p>
+</footer>
+
+<script>
+  // ─── Accordion brief blocks
+  function toggleBlock(el) {
+    el.classList.toggle('active');
+  }
+
+  // ─── Checklist interactivo
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.check-item');
+    const checked = document.querySelectorAll('.check-item.checked');
+    const pct = all.length > 0 ? (checked.length / all.length) * 100 : 0;
+    document.getElementById('miniBarFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = checked.length + '/' + all.length;
+  }
+
+  // Inicializar contador
+  updateProgress();
+
+  // ─── Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section').forEach(s => {
+    observer.observe(s);
+    // Forzar visibilidad si ya está en pantalla al cargar
+    const rect = s.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      s.classList.add('visible');
+    }
+  });
+</script>
+</body>
+</html>
